@@ -1,5 +1,3 @@
-# btmon
-
 ## Synopsis
 
 ```shell
