@@ -50,12 +50,14 @@ BT_SECURITY
 Socket security level, possible values:
 
 .. csv-table::
-    :header: "Value", "Security Level", "Link Key Type", "Encryption"
-    **BT_SECURITY_SDP**, 0 (SDP Only), None, No
-    **BT_SECURITY_LOW**, 1 (Low), Unauthenticated, No
-    **BT_SECURITY_MEDIUM**: 2 (Medium), Unauthenticated, Desired
-    **BT_SECURITY_HIGH**: 3 (High), Authenticated, Required
-    **BT_SECURITY_FIPS**: 4 (Secure Only), Authenticated (P-256 based Secure Simple Pairing and Secure Authentication), Required
+   :header: "Value", "Security Level", "Link Key Type", "Encryption"
+   :align: left
+
+   **BT_SECURITY_SDP**, 0 (SDP Only), None, No
+   **BT_SECURITY_LOW**, 1 (Low), Unauthenticated, No
+   **BT_SECURITY_MEDIUM**, 2 (Medium), Unauthenticated, Desired
+   **BT_SECURITY_HIGH**, 3 (High), Authenticated, Required
+   **BT_SECURITY_FIPS**, 4 (Secure Only), Authenticated (P-256 based Secure Simple Pairing and Secure Authentication), Required
 
 BT_DEFER_SETUP
 --------------
@@ -65,9 +67,11 @@ needs to be authorized by userspace before responding which allows
 authorization at profile level, possible values:
 
 .. csv-table::
-    :header: "Value", "Description"
-    **0**, Disable (userspace authorization not required)
-    **1**, Enable (userspace authorization required)
+   :header: "Value", "Description"
+   :align: left
+
+   **0**, Disable (userspace authorization not required)
+   **1**, Enable (userspace authorization required)
 
 RESOURCES
 =========
