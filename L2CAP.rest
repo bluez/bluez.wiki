@@ -42,7 +42,7 @@ SOCKET OPTIONS
 ==============
 
 The socket options listed below can be set by using **setsockopt(2)** and read
-with **getsockopt(2)** with the socket level set to SOL_BLUETOOTH.
+with **getsockopt(2)** with the socket level set to **SOL_BLUETOOTH**.
 
 BT_SECURITY
 -----------
