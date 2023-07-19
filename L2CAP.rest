@@ -1,0 +1,72 @@
+=====
+l2cap
+=====
+
+--------------
+L2CAP protocol
+--------------
+
+:Version: BlueZ
+:Copyright: Free use of this software is granted under ther terms of the GNU
+            Lesser General Public Licenses (LGPL).
+:Date: July 2023
+:Manual section: 7
+:Manual group: Linux System Administration
+
+SYNOPSIS
+========
+
+.. code-block::
+
+    #include <sys/socket.h>
+    #include <bluetooth/bluetooth.h>
+    #include <bluetooth/l2cap.h>
+
+    l2cap_socket = socket(AF_BLUETOOTH, SOCK_SEQPACKET, BTPROTO_L2CAP);
+
+DESCRIPTION
+===========
+
+L2CAP is a protocol that provides an interface for higher-level protocols to
+send and receive data over a Bluetooth connection. L2CAP sits on top of the
+Bluetooth Host Controller Interface (HCI) and provides a set of channels that
+can be used by higher-level protocols to transmit data.
+
+L2CAP provides a number of services to higher-level protocols, including
+segmentation and reassembly of large data packets, flow control to prevent
+overloading of the receiver, and error correction. L2CAP also supports multiple
+channels per connection, allowing for concurrent data transmission using
+different protocols.
+
+SOCKET OPTIONS
+==============
+
+The socket options listed below can be set by using **setsockopt(2)** and read
+with **getsockopt(2)** with the socket level set to SOL_BLUETOOTH.
+
+.. csv-table::
+   :header: "Option", "Description", "Supported Values"
+   :align: left
+
+   *BT_SECURITY*, Socket security level, 
+      :header: "Value", "Security Level", "Link Key Type", "Encryption"
+      **BT_SECURITY_SDP**, 0 (SDP Only), None, No
+      **BT_SECURITY_LOW**, 1 (Low), Unauthenticated, No
+      **BT_SECURITY_MEDIUM**: 2 (Medium), Unauthenticated, Desired
+      **BT_SECURITY_HIGH**: 3 (High), Authenticated, Required
+      **BT_SECURITY_FIPS**: 4 (Secure Only), Authenticated (P-256 based Secure
+      Simple Pairing and Secure Authentication), Required
+   *BT_DEFER_SETUP*, Socket defer connection setup,
+      :header: "Value", "Description"
+      **0**, Disable
+      **1**, Enable
+
+RESOURCES
+=========
+
+http://www.bluez.org
+
+REPORTING BUGS
+==============
+
+linux-bluetooth@vger.kernel.org
