@@ -53,10 +53,9 @@ Channel security level, possible values:
 
     **BT_SECURITY_SDP**, 0 (SDP Only), None, Not required
     **BT_SECURITY_LOW**, 1 (Low), Unauthenticated, Not required
-    **BT_SECURITY_MEDIUM**: 2 (Medium - default), Unauthenticated, Desired
-    **BT_SECURITY_HIGH**: 3 (High), Authenticated, Required
-    **BT_SECURITY_FIPS**: 4 (Secure Only), Authenticated (P-256 based Secure
-    Simple Pairing and Secure Authentication), Required
+    **BT_SECURITY_MEDIUM**, 2 (Medium - default), Unauthenticated, Desired
+    **BT_SECURITY_HIGH**, 3 (High), Authenticated, Required
+    **BT_SECURITY_FIPS**, 4 (Secure Only), Authenticated (P-256 based Secure Simple Pairing and Secure Authentication), Required
 
 BT_DEFER_SETUP
 --------------
