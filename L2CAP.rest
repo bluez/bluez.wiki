@@ -33,45 +33,118 @@ Bluetooth Host Controller Interface (HCI) and provides a set of channels that
 can be used by higher-level protocols to transmit data.
 
 L2CAP provides a number of services to higher-level protocols, including
-segmentation and reassembly of large data packets, flow control to prevent
-overloading of the receiver, and error correction. L2CAP also supports multiple
-channels per connection, allowing for concurrent data transmission using
-different protocols.
+segmentation and reassembly of large data packets and flow control to prevent
+overloading of the receiver. L2CAP also supports multiple channels per
+connection, allowing for concurrent data transmission using different protocols.
 
 SOCKET OPTIONS
 ==============
 
 The socket options listed below can be set by using **setsockopt(2)** and read
-with **getsockopt(2)** with the socket level set to **SOL_BLUETOOTH**.
+with **getsockopt(2)** with the socket level set to SOL_BLUETOOTH.
 
 BT_SECURITY
 -----------
 
-Socket security level, possible values:
+Channel security level, possible values:
 
 .. csv-table::
-   :header: "Value", "Security Level", "Link Key Type", "Encryption"
-   :align: left
+    :header: "Value", "Security Level", "Link Key Type", "Encryption"
 
-   **BT_SECURITY_SDP**, 0 (SDP Only), None, No
-   **BT_SECURITY_LOW**, 1 (Low), Unauthenticated, No
-   **BT_SECURITY_MEDIUM**, 2 (Medium), Unauthenticated, Desired
-   **BT_SECURITY_HIGH**, 3 (High), Authenticated, Required
-   **BT_SECURITY_FIPS**, 4 (Secure Only), Authenticated (P-256 based Secure Simple Pairing and Secure Authentication), Required
+    **BT_SECURITY_SDP**, 0 (SDP Only), None, Not required
+    **BT_SECURITY_LOW**, 1 (Low), Unauthenticated, Not required
+    **BT_SECURITY_MEDIUM**: 2 (Medium - default), Unauthenticated, Desired
+    **BT_SECURITY_HIGH**: 3 (High), Authenticated, Required
+    **BT_SECURITY_FIPS**: 4 (Secure Only), Authenticated (P-256 based Secure
+    Simple Pairing and Secure Authentication), Required
 
 BT_DEFER_SETUP
 --------------
 
-Socket defer connection setup, this control if the connection procedure
+Channel defer connection setup, this control if the connection procedure
 needs to be authorized by userspace before responding which allows
 authorization at profile level, possible values:
 
 .. csv-table::
-   :header: "Value", "Description"
    :align: left
+   :header: "Value", "Description"
 
    **0**, Disable (userspace authorization not required)
    **1**, Enable (userspace authorization required)
+
+BT_FLUSHABLE
+------------
+
+.. csv-table::
+   :align: left
+   :header: "Value", "Description"
+
+   **BT_FLUSHABLE_OFF**, Off (Do not flush data)
+   **BT_FLUSHABLE_ON**, On (Flush data)
+
+BT_POWER
+--------
+
+.. csv-table::
+   :align: left
+   :header: "Value", "Description"
+
+   **BT_POWER_FORCE_ACTIVE_OFF**, Off (Don't force exit of sniff mode)
+   **BT_POWER_FORCE_ACTIVE_ON**, On (Force exit of sniff mode)
+
+BT_CHANNEL_POLICY
+-----------------
+
+High-speed (AMP) channel policy.
+
+.. csv-table::
+   :align: left
+   :header: "Value", "Description"
+
+   **BT_CHANNEL_POLICY_BREDR_ONLY**, 0 (BR/EDR only - default)
+   **BT_CHANNEL_POLICY_BREDR_PREFERRED**, 1 (BR/EDR Preferred)
+   **BT_CHANNEL_POLICY_BREDR_PREFERRED**, 2 (AMP Preferred)
+
+BT_PHY
+------
+
+.. csv-table::
+   :align: left
+   :header: "Value", "Description"
+
+   **BT_PHY_BR_1M_1SLOT**, BIT 0 (BR 1Mbps 1SLOT)
+   **BT_PHY_BR_1M_3SLOT**, BIT 1 (BR 1Mbps 3SLOT)
+   **BT_PHY_BR_1M_5SLOT**, BIT 2 (BR 1Mbps 5SLOT)
+   **BT_PHY_BR_2M_1SLOT**, BIT 3 (EDR 2Mbps 1SLOT)
+   **BT_PHY_BR_2M_3SLOT**, BIT 4 (EDR 2Mbps 3SLOT)
+   **BT_PHY_BR_2M_5SLOT**, BIT 5 (EDR 2Mbps 5SLOT)
+   **BT_PHY_BR_3M_1SLOT**, BIT 6 (EDR 3Mbps 1SLOT)
+   **BT_PHY_BR_3M_3SLOT**, BIT 7 (EDR 3Mbps 3SLOT)
+   **BT_PHY_BR_3M_5SLOT**, BIT 8 (EDR 3Mbps 5SLOT)
+   **BT_PHY_LE_1M_TX**, BIT 9 (LE 1Mbps TX)
+   **BT_PHY_LE_1M_RX**, BIT 10 (LE 1Mbps RX)
+   **BT_PHY_LE_2M_TX**, BIT 11 (LE 2Mbps TX)
+   **BT_PHY_LE_2M_RX**, BIT 12 (LE 2Mbps RX)
+   **BT_PHY_LE_CODED_TX**, BIT 11 (LE Coded TX)
+   **BT_PHY_LE_CODED_RX**, BIT 12 (LE Coded RX)
+
+BT_MODE
+-------
+
+Channel Mode.
+
+.. csv-table::
+   :align: left
+   :header: "Value", "Description"
+
+   **BT_MODE_BASIC**, 0x00 (Basic mode - default)
+   **BT_MODE_ERTM**, 0x01 (Enhanced Retransmission mode - BR/EDR only)
+   **BT_MODE_STREAM**, 0x02 (Stream mode - BR/EDR only)
+   **BT_MODE_LE_FLOWCTL**, 0x03 (Credit based flowctl mode - LE only)
+   **BT_MODE_EXT_FLOWCTL**, 0x04 (Extended Credit based flowctl mode)
+
+EXAMPLES
+========
 
 RESOURCES
 =========
