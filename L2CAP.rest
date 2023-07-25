@@ -16,7 +16,7 @@ L2CAP protocol
 SYNOPSIS
 ========
 
-.. code-block::
+.. code-block:: c
 
     #include <sys/socket.h>
     #include <bluetooth/bluetooth.h>
@@ -43,7 +43,7 @@ SOCKET OPTIONS
 The socket options listed below can be set by using **setsockopt(2)** and read
 with **getsockopt(2)** with the socket level set to SOL_BLUETOOTH.
 
-BT_SECURITY
+BT_SECURITY (since Linux 2.6.30)
 -----------
 
 Channel security level, possible values:
@@ -55,9 +55,21 @@ Channel security level, possible values:
     **BT_SECURITY_LOW**, 1 (Low), Unauthenticated, Not required
     **BT_SECURITY_MEDIUM**, 2 (Medium - default), Unauthenticated, Desired
     **BT_SECURITY_HIGH**, 3 (High), Authenticated, Required
-    **BT_SECURITY_FIPS**, 4 (Secure Only), Authenticated (P-256 based Secure Simple Pairing and Secure Authentication), Required
+    **BT_SECURITY_FIPS** (since Linux 3.15), 4 (Secure Only), Authenticated (P-256 based Secure Simple Pairing and Secure Authentication), Required
 
-BT_DEFER_SETUP
+Example:
+
+.. code-block:: c
+
+    int level = BT_SECURITY_HIGH;
+    int err = setsockopt(l2cap_socket, SOL_BLUETOOTH, BT_SECURITY, &level,
+			 sizeof(level));
+    if (err == -1) {
+        perror("setsockopt");
+        return 1;
+    }
+
+BT_DEFER_SETUP (since Linux 2.6.30)
 --------------
 
 Channel defer connection setup, this control if the connection procedure
@@ -71,8 +83,60 @@ authorization at profile level, possible values:
    **0**, Disable (userspace authorization not required)
    **1**, Enable (userspace authorization required)
 
-BT_FLUSHABLE
+Example:
+
+.. code-block:: c
+
+    int defer_setup = 1;
+    int err = setsockopt(l2cap_socket, SOL_BLUETOOTH, BT_DEFER_SETUP,
+			 &defer_setup, sizeof(defer_setup));
+    if (err == -1) {
+        perror("setsockopt");
+        return err;
+    }
+
+    err = listen(l2cap_socket, 5);
+    if (err) {
+        perror("listen");
+        return err;
+    }
+
+    struct sockaddr_l2 remote_addr = {0};
+    socklen_t addr_len = sizeof(remote_addr);
+    int new_socket = accept(l2cap_socket, (struct sockaddr*)&remote_addr,
+			    &addr_len);
+    if (new_socket < 0) {
+        perror("accept");
+        return new_socket;
+    }
+
+    /* To complete the connection setup of new_socket read 1 byte */
+    char c;
+    struct pollfd pfd;
+
+    memset(&pfd, 0, sizeof(pfd));
+    pfd.fd = new_socket;
+    pfd.events = POLLOUT;
+
+    err = poll(&pfd, 1, 0);
+    if (err) {
+        perror("poll");
+	return err;
+    }
+
+    if (!(pfd.revents & POLLOUT)) {
+        err = read(sk, &c, 1);
+        if (err < 0) {
+	    perror("read");
+	    return err;
+	}
+    }
+
+BT_FLUSHABLE (since Linux 2.6.39)
 ------------
+
+Channel flushable flag, this control if the channel data can be flushed or
+not, possible values:
 
 .. csv-table::
    :align: left
@@ -81,8 +145,11 @@ BT_FLUSHABLE
    **BT_FLUSHABLE_OFF**, Off (Do not flush data)
    **BT_FLUSHABLE_ON**, On (Flush data)
 
-BT_POWER
+BT_POWER (since Linux 3.1)
 --------
+
+Channel power policy, this control if the channel shall force exit of sniff
+mode or not, possible values:
 
 .. csv-table::
    :align: left
@@ -91,10 +158,10 @@ BT_POWER
    **BT_POWER_FORCE_ACTIVE_OFF**, Off (Don't force exit of sniff mode)
    **BT_POWER_FORCE_ACTIVE_ON**, On (Force exit of sniff mode)
 
-BT_CHANNEL_POLICY
+BT_CHANNEL_POLICY (since Linux 3.10)
 -----------------
 
-High-speed (AMP) channel policy.
+High-speed (AMP) channel policy, possible values:
 
 .. csv-table::
    :align: left
@@ -104,8 +171,10 @@ High-speed (AMP) channel policy.
    **BT_CHANNEL_POLICY_BREDR_PREFERRED**, 1 (BR/EDR Preferred)
    **BT_CHANNEL_POLICY_BREDR_PREFERRED**, 2 (AMP Preferred)
 
-BT_PHY
+BT_PHY (since Linux 5.10)
 ------
+
+Channel supported PHY(s), possible values:
 
 .. csv-table::
    :align: left
@@ -127,10 +196,10 @@ BT_PHY
    **BT_PHY_LE_CODED_TX**, BIT 11 (LE Coded TX)
    **BT_PHY_LE_CODED_RX**, BIT 12 (LE Coded RX)
 
-BT_MODE
+BT_MODE (since Linux 5.10)
 -------
 
-Channel Mode.
+Channel Mode, possible values:
 
 .. csv-table::
    :align: left
@@ -139,8 +208,8 @@ Channel Mode.
    **BT_MODE_BASIC**, 0x00 (Basic mode - default)
    **BT_MODE_ERTM**, 0x01 (Enhanced Retransmission mode - BR/EDR only)
    **BT_MODE_STREAM**, 0x02 (Stream mode - BR/EDR only)
-   **BT_MODE_LE_FLOWCTL**, 0x03 (Credit based flowctl mode - LE only)
-   **BT_MODE_EXT_FLOWCTL**, 0x04 (Extended Credit based flowctl mode)
+   **BT_MODE_LE_FLOWCTL**, 0x03 (Credit based flow control mode - LE only)
+   **BT_MODE_EXT_FLOWCTL**, 0x04 (Extended Credit based flow control mode)
 
 EXAMPLES
 ========
