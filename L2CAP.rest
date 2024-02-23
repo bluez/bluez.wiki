@@ -211,9 +211,6 @@ Channel Mode, possible values:
    **BT_MODE_LE_FLOWCTL**, 0x03 (Credit based flow control mode - LE only)
    **BT_MODE_EXT_FLOWCTL**, 0x04 (Extended Credit based flow control mode)
 
-EXAMPLES
-========
-
 RESOURCES
 =========
 
