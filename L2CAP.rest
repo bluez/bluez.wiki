@@ -140,10 +140,10 @@ not, possible values:
 
 .. csv-table::
    :align: left
-   :header: "Value", "Description"
+   :header: "Define", "Value", "Description"
 
-   **BT_FLUSHABLE_OFF**, Off (Do not flush data)
-   **BT_FLUSHABLE_ON**, On (Flush data)
+   **BT_FLUSHABLE_OFF**, 0x00, Do not flush data
+   **BT_FLUSHABLE_ON**, 0x01, Flush data
 
 BT_POWER (since Linux 3.1)
 --------
@@ -153,10 +153,10 @@ mode or not, possible values:
 
 .. csv-table::
    :align: left
-   :header: "Value", "Description"
+   :header: "Define", "Value", "Description"
 
-   **BT_POWER_FORCE_ACTIVE_OFF**, Off (Don't force exit of sniff mode)
-   **BT_POWER_FORCE_ACTIVE_ON**, On (Force exit of sniff mode)
+   **BT_POWER_FORCE_ACTIVE_OFF**, 0x00, Don't force exit of sniff mode
+   **BT_POWER_FORCE_ACTIVE_ON**, 0x01, Force exit of sniff mode
 
 BT_CHANNEL_POLICY (since Linux 3.10)
 -----------------
@@ -165,11 +165,11 @@ High-speed (AMP) channel policy, possible values:
 
 .. csv-table::
    :align: left
-   :header: "Value", "Description"
+   :header: "Define", "Value", "Description"
 
-   **BT_CHANNEL_POLICY_BREDR_ONLY**, 0 (BR/EDR only - default)
-   **BT_CHANNEL_POLICY_BREDR_PREFERRED**, 1 (BR/EDR Preferred)
-   **BT_CHANNEL_POLICY_BREDR_PREFERRED**, 2 (AMP Preferred)
+   **BT_CHANNEL_POLICY_BREDR_ONLY**, 0, BR/EDR only - default
+   **BT_CHANNEL_POLICY_BREDR_PREFERRED**, 1, BR/EDR Preferred
+   **BT_CHANNEL_POLICY_BREDR_PREFERRED**, 2, AMP Preferred
 
 BT_PHY (since Linux 5.10)
 ------
@@ -178,23 +178,23 @@ Channel supported PHY(s), possible values:
 
 .. csv-table::
    :align: left
-   :header: "Value", "Description"
+   :header: "Define", "Value", ""Description"
 
-   **BT_PHY_BR_1M_1SLOT**, BIT 0 (BR 1Mbps 1SLOT)
-   **BT_PHY_BR_1M_3SLOT**, BIT 1 (BR 1Mbps 3SLOT)
-   **BT_PHY_BR_1M_5SLOT**, BIT 2 (BR 1Mbps 5SLOT)
-   **BT_PHY_BR_2M_1SLOT**, BIT 3 (EDR 2Mbps 1SLOT)
-   **BT_PHY_BR_2M_3SLOT**, BIT 4 (EDR 2Mbps 3SLOT)
-   **BT_PHY_BR_2M_5SLOT**, BIT 5 (EDR 2Mbps 5SLOT)
-   **BT_PHY_BR_3M_1SLOT**, BIT 6 (EDR 3Mbps 1SLOT)
-   **BT_PHY_BR_3M_3SLOT**, BIT 7 (EDR 3Mbps 3SLOT)
-   **BT_PHY_BR_3M_5SLOT**, BIT 8 (EDR 3Mbps 5SLOT)
-   **BT_PHY_LE_1M_TX**, BIT 9 (LE 1Mbps TX)
-   **BT_PHY_LE_1M_RX**, BIT 10 (LE 1Mbps RX)
-   **BT_PHY_LE_2M_TX**, BIT 11 (LE 2Mbps TX)
-   **BT_PHY_LE_2M_RX**, BIT 12 (LE 2Mbps RX)
-   **BT_PHY_LE_CODED_TX**, BIT 11 (LE Coded TX)
-   **BT_PHY_LE_CODED_RX**, BIT 12 (LE Coded RX)
+   **BT_PHY_BR_1M_1SLOT**, BIT 0, BR 1Mbps 1SLOT
+   **BT_PHY_BR_1M_3SLOT**, BIT 1, BR 1Mbps 3SLOT
+   **BT_PHY_BR_1M_5SLOT**, BIT 2, BR 1Mbps 5SLOT
+   **BT_PHY_BR_2M_1SLOT**, BIT 3, EDR 2Mbps 1SLOT
+   **BT_PHY_BR_2M_3SLOT**, BIT 4, EDR 2Mbps 3SLOT
+   **BT_PHY_BR_2M_5SLOT**, BIT 5, EDR 2Mbps 5SLOT
+   **BT_PHY_BR_3M_1SLOT**, BIT 6, EDR 3Mbps 1SLOT
+   **BT_PHY_BR_3M_3SLOT**, BIT 7, EDR 3Mbps 3SLOT
+   **BT_PHY_BR_3M_5SLOT**, BIT 8, (EDR 3Mbps 5SLOT
+   **BT_PHY_LE_1M_TX**, BIT 9, LE 1Mbps TX
+   **BT_PHY_LE_1M_RX**, BIT 10, LE 1Mbps RX
+   **BT_PHY_LE_2M_TX**, BIT 11, LE 2Mbps TX
+   **BT_PHY_LE_2M_RX**, BIT 12, LE 2Mbps RX
+   **BT_PHY_LE_CODED_TX**, BIT 13, LE Coded TX
+   **BT_PHY_LE_CODED_RX**, BIT 14, LE Coded RX
 
 BT_MODE (since Linux 5.10)
 -------
@@ -203,13 +203,13 @@ Channel Mode, possible values:
 
 .. csv-table::
    :align: left
-   :header: "Value", "Description"
+   :header: "Define", "Value", "Description"
 
-   **BT_MODE_BASIC**, 0x00 (Basic mode - default)
-   **BT_MODE_ERTM**, 0x01 (Enhanced Retransmission mode - BR/EDR only)
-   **BT_MODE_STREAM**, 0x02 (Stream mode - BR/EDR only)
-   **BT_MODE_LE_FLOWCTL**, 0x03 (Credit based flow control mode - LE only)
-   **BT_MODE_EXT_FLOWCTL**, 0x04 (Extended Credit based flow control mode)
+   **BT_MODE_BASIC**, 0x00, Basic mode - default
+   **BT_MODE_ERTM**, 0x01, Enhanced Retransmission mode - BR/EDR only
+   **BT_MODE_STREAM**, 0x02, Stream mode - BR/EDR only
+   **BT_MODE_LE_FLOWCTL**, 0x03, Credit based flow control mode - LE only
+   **BT_MODE_EXT_FLOWCTL**, 0x04, Extended Credit based flow control mode
 
 RESOURCES
 =========
@@ -220,3 +220,4 @@ REPORTING BUGS
 ==============
 
 linux-bluetooth@vger.kernel.org
+
