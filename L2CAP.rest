@@ -171,31 +171,6 @@ High-speed (AMP) channel policy, possible values:
    **BT_CHANNEL_POLICY_BREDR_PREFERRED**, 1, BR/EDR Preferred
    **BT_CHANNEL_POLICY_BREDR_PREFERRED**, 2, AMP Preferred
 
-BT_PHY (since Linux 5.10)
--------------------------
-
-Channel supported PHY(s), possible values:
-
-.. csv-table::
-   :align: left
-   :header: "Define", "Value", ""Description"
-
-   **BT_PHY_BR_1M_1SLOT**, BIT 0, BR 1Mbps 1SLOT
-   **BT_PHY_BR_1M_3SLOT**, BIT 1, BR 1Mbps 3SLOT
-   **BT_PHY_BR_1M_5SLOT**, BIT 2, BR 1Mbps 5SLOT
-   **BT_PHY_BR_2M_1SLOT**, BIT 3, EDR 2Mbps 1SLOT
-   **BT_PHY_BR_2M_3SLOT**, BIT 4, EDR 2Mbps 3SLOT
-   **BT_PHY_BR_2M_5SLOT**, BIT 5, EDR 2Mbps 5SLOT
-   **BT_PHY_BR_3M_1SLOT**, BIT 6, EDR 3Mbps 1SLOT
-   **BT_PHY_BR_3M_3SLOT**, BIT 7, EDR 3Mbps 3SLOT
-   **BT_PHY_BR_3M_5SLOT**, BIT 8, (EDR 3Mbps 5SLOT
-   **BT_PHY_LE_1M_TX**, BIT 9, LE 1Mbps TX
-   **BT_PHY_LE_1M_RX**, BIT 10, LE 1Mbps RX
-   **BT_PHY_LE_2M_TX**, BIT 11, LE 2Mbps TX
-   **BT_PHY_LE_2M_RX**, BIT 12, LE 2Mbps RX
-   **BT_PHY_LE_CODED_TX**, BIT 13, LE Coded TX
-   **BT_PHY_LE_CODED_RX**, BIT 14, LE Coded RX
-
 BT_MODE (since Linux 5.10)
 --------------------------
 
