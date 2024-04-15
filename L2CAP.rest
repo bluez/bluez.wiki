@@ -16,7 +16,7 @@ L2CAP protocol
 SYNOPSIS
 ========
 
-.. code-block::
+.. code-block:: c
 
     #include <sys/socket.h>
     #include <bluetooth/bluetooth.h>
@@ -59,7 +59,7 @@ Channel security level, possible values:
 
 Example:
 
-.. code-block::
+.. code-block:: c
 
     int level = BT_SECURITY_HIGH;
     int err = setsockopt(l2cap_socket, SOL_BLUETOOTH, BT_SECURITY, &level,
@@ -85,11 +85,11 @@ authorization at profile level, possible values:
 
 Example:
 
-.. code-block::
+.. code-block:: c
 
     int defer_setup = 1;
     int err = setsockopt(l2cap_socket, SOL_BLUETOOTH, BT_DEFER_SETUP,
-			 &defer_setup, sizeof(defer_setup));
+                         &defer_setup, sizeof(defer_setup));
     if (err == -1) {
         perror("setsockopt");
         return err;
@@ -104,7 +104,7 @@ Example:
     struct sockaddr_l2 remote_addr = {0};
     socklen_t addr_len = sizeof(remote_addr);
     int new_socket = accept(l2cap_socket, (struct sockaddr*)&remote_addr,
-			    &addr_len);
+                            &addr_len);
     if (new_socket < 0) {
         perror("accept");
         return new_socket;
@@ -121,15 +121,16 @@ Example:
     err = poll(&pfd, 1, 0);
     if (err) {
         perror("poll");
-	return err;
+        return err;
     }
 
     if (!(pfd.revents & POLLOUT)) {
         err = read(sk, &c, 1);
         if (err < 0) {
-	    perror("read");
-	    return err;
-	}
+            perror("read");
+            return err;
+        }
+    }
 
 BT_FLUSHABLE (since Linux 2.6.39)
 ---------------------------------
@@ -219,4 +220,3 @@ REPORTING BUGS
 ==============
 
 linux-bluetooth@vger.kernel.org
-
