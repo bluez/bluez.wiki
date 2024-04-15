@@ -44,7 +44,7 @@ The socket options listed below can be set by using **setsockopt(2)** and read
 with **getsockopt(2)** with the socket level set to SOL_BLUETOOTH.
 
 BT_SECURITY (since Linux 2.6.30)
------------
+--------------------------------
 
 Channel security level, possible values:
 
@@ -70,7 +70,7 @@ Example:
     }
 
 BT_DEFER_SETUP (since Linux 2.6.30)
---------------
+-----------------------------------
 
 Channel defer connection setup, this control if the connection procedure
 needs to be authorized by userspace before responding which allows
@@ -132,7 +132,7 @@ Example:
 	}
 
 BT_FLUSHABLE (since Linux 2.6.39)
-------------
+---------------------------------
 
 Channel flushable flag, this control if the channel data can be flushed or
 not, possible values:
@@ -145,7 +145,7 @@ not, possible values:
    **BT_FLUSHABLE_ON**, 0x01, Flush data
 
 BT_POWER (since Linux 3.1)
---------
+--------------------------
 
 Channel power policy, this control if the channel shall force exit of sniff
 mode or not, possible values:
@@ -158,7 +158,7 @@ mode or not, possible values:
    **BT_POWER_FORCE_ACTIVE_ON**, 0x01, Force exit of sniff mode
 
 BT_CHANNEL_POLICY (since Linux 3.10)
------------------
+------------------------------------
 
 High-speed (AMP) channel policy, possible values:
 
@@ -171,7 +171,7 @@ High-speed (AMP) channel policy, possible values:
    **BT_CHANNEL_POLICY_BREDR_PREFERRED**, 2, AMP Preferred
 
 BT_PHY (since Linux 5.10)
-------
+-------------------------
 
 Channel supported PHY(s), possible values:
 
@@ -196,7 +196,7 @@ Channel supported PHY(s), possible values:
    **BT_PHY_LE_CODED_RX**, BIT 14, LE Coded RX
 
 BT_MODE (since Linux 5.10)
--------
+--------------------------
 
 Channel Mode, possible values:
 
