@@ -1,1 +1,1 @@
-Copyright © 2000-2023 [BlueZ Project](http://www.bluez.org). All Rights Reserved.
+Copyright © 2000-2025 [BlueZ Project](http://www.bluez.org).
